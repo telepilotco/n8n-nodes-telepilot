@@ -16,7 +16,7 @@ Here is environment compatibility overview:
 | linux | arm64 | YES   |
 | macos | x64 | YES     |
 | macos | arm64 | YES  |
-| windows | x64 | NO  |
+| windows | x64 | YES  |
 | windows | arm64 | NO  |
 
 If you are interested in following our updates and news, check out:
@@ -87,6 +87,34 @@ To get started install the package in your `~/.n8n/nodes` directory:
 For Docker-based deployments, add the following line before the font installation command in your [n8n Dockerfile](https://github.com/n8n-io/n8n/blob/master/docker/images/n8n/Dockerfile):
 
 `RUN cd ~/.n8n/ && mkdir nodes && cd nodes && npm install @telepilotco/n8n-nodes-telepilot`
+
+### Windows Installation
+
+Windows (x64) is now supported. To use TelePilot on Windows, you need to manually download the `tdjson.dll` file and place it in the correct directory.
+
+1.  **Download `tdjson.dll`**:
+    *   You can find the `tdjson.dll` (x64 version) for Windows in the TDLib GitHub repository. A common place to find prebuilt binaries is the example directory: [https://github.com/tdlib/td/tree/master/example/windows](https://github.com/tdlib/td/tree/master/example/windows).
+    *   Ensure you download the x64 version of the DLL.
+    *   It's recommended to use a `tdjson.dll` version that corresponds to the TDLib version used by the TelePilot node, if known. Check the TelePilot documentation or release notes for this information if available.
+
+2.  **Place `tdjson.dll` in the correct directory**:
+    *   The `tdjson.dll` file must be placed at the following exact path within your n8n installation:
+        `[plugin_install_directory]/node_modules/@telepilotco/n8n-nodes-telepilot/dist/nodes/TelePilot/tdlib/win64/`
+    *   `[plugin_install_directory]` refers to the directory where n8n installs community nodes. This is typically:
+        *   `~/.n8n/` on Linux and macOS (e.g., `/home/user/.n8n/` or `/Users/user/.n8n/`)
+        *   `%USERPROFILE%/.n8n/` on Windows (e.g., `C:\Users\YourUser\.n8n\`)
+    *   If you have installed n8n globally or in a custom location, `[plugin_install_directory]` will be your main n8n installation path.
+
+### Note on TDLib Binary Locations
+
+Previously, TDLib binaries might have been sourced directly from `@telepilotco/tdlib-binaries-prebuilt`. With recent updates, the TelePilot node now expects these binaries in a structured path within its own directory:
+
+*   **Windows x64**: `[plugin_install_directory]/node_modules/@telepilotco/n8n-nodes-telepilot/dist/nodes/TelePilot/tdlib/win64/tdjson.dll`
+*   **Linux x64**: `[plugin_install_directory]/node_modules/@telepilotco/n8n-nodes-telepilot/dist/nodes/TelePilot/tdlib/linux-x64/libtdjson.so`
+*   **Linux ARM64**: `[plugin_install_directory]/node_modules/@telepilotco/n8n-nodes-telepilot/dist/nodes/TelePilot/tdlib/linux-arm64/libtdjson.so`
+*   **macOS ARM64 (Apple Silicon)**: `[plugin_install_directory]/node_modules/@telepilotco/n8n-nodes-telepilot/dist/nodes/TelePilot/tdlib/darwin-arm64/libtdjson.dylib`
+
+If you are manually managing TDLib binaries, ensure they are placed in these respective platform-specific subdirectories. For most users, the node will attempt to use binaries bundled with `@telepilotco/tdlib-binaries-prebuilt` which are structured this way, but manual placement is now standardized to these paths if needed.
 
 ## TelePilot setup
 

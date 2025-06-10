@@ -231,13 +231,15 @@ export class TelePilotNodeConnectionManager {
 		let _lib_prebuilt_package = "tdlib-binaries-prebuilt/prebuilds/";
 
 		let libFile = "";
-		const libFolder = __dirname + "/../../../../" + _lib_prebuilt_package;
+		let libFolder = __dirname + "/../../../../" + _lib_prebuilt_package;
 
 		if (process.arch === "x64") {
 			switch (process.platform) {
 				case "win32":
-					throw new Error("Your n8n installation is currently not supported, " +
-						"please refer to https://telepilot.co/nodes/telepilot/#win-x64")
+					libFile = "tdjson.dll";
+					libFolder = __dirname + "/../../tdlib/win64/";
+					// throw new Error("Your n8n installation is currently not supported, " +
+					// 	"please refer to https://telepilot.co/nodes/telepilot/#win-x64")
 					break;
 				case 'darwin':
 					throw new Error("Your n8n installation is currently not supported, " +
@@ -246,6 +248,7 @@ export class TelePilotNodeConnectionManager {
 				case 'linux':
 						// libFile = libFolder + "libtdjson" + ".so"
 						libFile = "libtdjson" + ".so"
+						libFolder = libFolder + "linux-x64/"
 					break;
 				default:
 					throw new Error("Not implemented for " + process.platform);
@@ -255,9 +258,11 @@ export class TelePilotNodeConnectionManager {
 				case "darwin":
 					// 	"please refer to https://telepilot.co/nodes/telepilot/#macos-arm64")
 					libFile = "libtdjson" + ".dylib"
+					libFolder = libFolder + "darwin-arm64/"
 					break;
 				case "linux":
 					libFile = "libtdjson" + ".so"
+					libFolder = libFolder + "linux-arm64/"
 					break;
 				default:
 					throw new Error("Your n8n installation is currently not supported, " +
