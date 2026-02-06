@@ -207,7 +207,8 @@ export class TelePilotNodeConnectionManager {
 			if (!this.tdlConfigured) {
 				tdl.configure({
 					libdir: libFolder,
-					tdjson: libFile
+					tdjson: libFile,
+					useNewTdjsonInterface: true
 				});
 				this.tdlConfigured = true;
 			}
